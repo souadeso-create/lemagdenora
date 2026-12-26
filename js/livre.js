@@ -271,24 +271,6 @@ function demarrerLeLivre(livre) {
     });
   });
 
-  /* Le plein écran.
-
-     Toucher la planche l'ouvre déjà — c'est lightbox.js qui écoute les
-     éléments portant data-zoom. Mais sur un téléphone, deux bandes de
-     vingt-deux pour cent tournent les pages à gauche et à droite : le
-     doigt y tombe plus souvent qu'au centre, la page tourne, et on en
-     conclut que l'agrandissement ne marche pas. Ce bouton vise la
-     planche courante sans rien à viser. */
-  var boutonPlein = livre.querySelector('[data-plein]');
-  if (boutonPlein) {
-    boutonPlein.addEventListener('click', function () {
-      var page = pages[courant];
-      if (!page) return;
-      var cible = page.querySelector('[data-zoom]');
-      if (cible) cible.click();
-    });
-  }
-
   function basculerDeplie(valeur) {
     deplie = valeur === undefined ? !deplie : valeur;
     livre.classList.toggle('est-deplie', deplie);

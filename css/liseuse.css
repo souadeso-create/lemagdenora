@@ -516,13 +516,24 @@
   }
 }
 
-/* ── La barre, quand il y a quatre boutons ─────────────────────────
-   « Double page », « Tout voir » et « Plein écran » ne tiennent plus
-   sur une ligne de téléphone à côté des trois flèches : le dernier
-   sortait de l'écran. Ils passent à la ligne. */
+/* ── Toucher la page l'agrandit. Vraiment. ─────────────────────────
+ *
+ * « Touche la page pour l'agrandir, ça c'est le plein écran
+ * normalement quand on dit ça », le 26 décembre 2026.
+ *
+ * La page le disait et ne le faisait pas. Deux bandes invisibles,
+ * posées à gauche et à droite par-dessus la planche, tournaient les
+ * pages : seize pour cent de large chacune, vingt-deux sur un
+ * téléphone, toute la hauteur, et au-dessus de tout. Quarante-quatre
+ * pour cent de la planche ne menaient donc pas à l'agrandissement
+ * mais à la page suivante. Le doigt y tombait plus souvent qu'au
+ * centre.
+ *
+ * Sur un écran tactile, elles ne servent à rien : le glissement du
+ * pouce tourne déjà les pages, et les flèches sont dans la barre.
+ * Elles partent. Toucher la planche l'ouvre, comme c'est écrit.
+ */
 
-@media (max-width: 600px) {
-  .liseuse .livre-barre { flex-wrap: wrap; row-gap: 9px; }
-  .liseuse .livre-nav { flex-wrap: wrap; row-gap: 9px; margin-left: auto; }
-  .liseuse .livre-nav .btn-sm { padding: 7px 13px; font-size: .8rem; }
+@media (max-width: 900px), (hover: none) {
+  .liseuse .livre-cote { display: none; }
 }
