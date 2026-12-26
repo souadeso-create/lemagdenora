@@ -40,8 +40,12 @@
     <p class="jour-sens" id="jour-sens">L'arrêt des hostilités pour un temps convenu.</p>
     <p class="jour-origine" id="jour-origine">Du francique treuwa, le pacte. La même racine que l'anglais true.</p>
     <hr class="jour-trait">
-    <p class="jour-cadeau" id="jour-cadeau">Un puzzle de deux mille pièces</p>
+    <p class="jour-cadeau"><a id="jour-cadeau"
+       href="https://www.awin1.com/cread.php?awinmid=12665&amp;awinaffid=3106550&amp;clickref=cal-1226&amp;ued=https%3A%2F%2Fwww.fnac.com%2FPuzzle-2000-pieces-Au-coeur-de-Bali-Adultes-et-enfants-des-14-ans-Collection-Evasion-12001518-Nathan%2Fa22560249%2Fw-4" rel="sponsored noopener"
+       target="_blank">Un puzzle de deux mille pièces</a><span class="jour-prix"
+       id="jour-prix"></span></p>
     <p class="jour-pourquoi" id="jour-pourquoi">La semaine entre Noël et le jour de l'an ne sert qu'à ça.</p>
+    <p class="jour-mention">✦ Lien affilié</p>
   </section>
 
   <div class="wrap">
@@ -396,7 +400,13 @@
     met('jour-sens', e.sens);
     met('jour-origine', e.origine);
     met('jour-cadeau', e.cadeau);
+    met('jour-prix', e.prix);
     met('jour-pourquoi', e.pourquoi);
+    var lien = document.getElementById('jour-cadeau');
+    if (lien) {
+      if (e.lien) { lien.href = e.lien; lien.removeAttribute('aria-disabled'); }
+      else { lien.removeAttribute('href'); }
+    }
   }).catch(function () {});
 })();
 </script>

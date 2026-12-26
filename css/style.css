@@ -393,3 +393,36 @@ footer a:hover { text-decoration: underline; }
   left: -9px;
   color: var(--gris);
 }
+
+/* ── L'objet du jour, cliquable ──
+   Le calendrier du Mag nomme un objet par jour, avec son adresse et
+   son prix. On garde les siens, et la mention reste sobre. */
+.jour-cadeau a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.jour-cadeau a:hover { color: var(--rose-pale); }
+
+.jour-prix {
+  display: block;
+  margin-top: 4px;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  color: var(--rose);
+}
+
+.jour-prix:empty { display: none; }
+
+.jour-mention {
+  margin: 14px 0 0;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: .58rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
