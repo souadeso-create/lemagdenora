@@ -167,3 +167,23 @@
 }
 
 /* En-tete d un mini-guide */
+
+/* ── Feuilleter en plein écran ─────────────────────────────────────
+   Les deux flèches et le rang de la planche, à gauche des commandes
+   de zoom. Sur un téléphone, le glissement du doigt fait la même
+   chose : les flèches sont là pour qui préfère viser. */
+
+.lb-page {
+  color: rgba(255, 255, 255, .7); font-size: .72rem;
+  font-variant-numeric: tabular-nums; min-width: 46px; text-align: center;
+}
+.lb-page[hidden], .lb-btn[hidden] { display: none; }
+.lb-btn:disabled { opacity: .3; cursor: default; }
+.lb-btn:disabled:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .18); }
+
+/* Sept commandes ne tiennent pas sur une ligne de téléphone. */
+@media (max-width: 880px) {
+  .lightbox-actions { flex-wrap: wrap; row-gap: 8px; justify-content: center; }
+  .lb-btn { min-width: 34px; height: 34px; padding: 0 8px; }
+  .lb-zoom, .lb-page { min-width: 42px; font-size: .68rem; }
+}

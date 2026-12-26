@@ -341,6 +341,12 @@
   <div class="lightbox-bar">
     <span class="lightbox-titre" data-lightbox-titre></span>
     <div class="lightbox-actions">
+      <!-- Feuilleter sans sortir du plein écran. « On ne peut plus
+           tourner la page en mode plein écran » : une fois dedans, il
+           fallait fermer, tourner, rouvrir. -->
+      <button type="button" class="lb-btn" data-lightbox-prec aria-label="Planche précédente">‹</button>
+      <span class="lb-page" data-lightbox-page>1 / 1</span>
+      <button type="button" class="lb-btn" data-lightbox-suiv aria-label="Planche suivante">›</button>
       <button type="button" class="lb-btn" data-lightbox-moins aria-label="Réduire">−</button>
       <span class="lb-zoom" data-lightbox-niveau>100 %</span>
       <button type="button" class="lb-btn" data-lightbox-plus aria-label="Agrandir">+</button>
@@ -352,8 +358,8 @@
     <img data-lightbox-img src="" alt="">
   </div>
   <p class="lightbox-aide">
-    <span class="aide-large">Molette ou boutons pour zoomer · glisser pour déplacer · Échap pour fermer</span>
-    <span class="aide-etroit">Boutons + et − pour zoomer · glisse pour te déplacer</span>
+    <span class="aide-large">Flèches pour tourner · molette pour zoomer · Échap pour fermer</span>
+    <span class="aide-etroit">Glisse pour tourner la page</span>
   </p>
 </div>
 

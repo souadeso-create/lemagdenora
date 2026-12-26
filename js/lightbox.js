@@ -73,8 +73,55 @@
     appliquer();
   }
 
+  /* ── Feuilleter en plein écran ────────────────────────────────
+   *
+   * « On ne peut plus tourner la page en mode plein écran », le 26
+   * décembre 2026. On ouvrait une planche, et pour voir la suivante
+   * il fallait fermer, tourner, rouvrir.
+   *
+   * La visionneuse ne connaissait qu'une image. Elle connaît
+   * maintenant la suite : toutes les planches de la page, dans
+   * l'ordre où elles y sont posées. */
+  var planches = [], rang = -1;
+
+  function recenser(declencheur) {
+    planches = [].slice.call(document.querySelectorAll('[data-zoom]'));
+    rang = declencheur ? planches.indexOf(declencheur) : -1;
+    majPage();
+  }
+
+  function majPage() {
+    var p = boite.querySelector('[data-lightbox-page]');
+    var prec = boite.querySelector('[data-lightbox-prec]');
+    var suiv = boite.querySelector('[data-lightbox-suiv]');
+    var seule = rang < 0 || planches.length < 2;
+    if (p) {
+      p.textContent = seule ? '' : (rang + 1) + ' / ' + planches.length;
+      p.hidden = seule;
+    }
+    if (prec) { prec.hidden = seule; prec.disabled = rang <= 0; }
+    if (suiv) { suiv.hidden = seule; suiv.disabled = rang >= planches.length - 1; }
+  }
+
+  /* Changer de planche sans refermer : on remet le zoom à plat, sinon
+     la suivante s'ouvrirait cadrée sur le coin de la précédente. */
+  function allerA(n) {
+    if (n < 0 || n >= planches.length) return;
+    rang = n;
+    var el = planches[n];
+    dernierDeclencheur = el;
+    zoom = 1; x = 0; y = 0;
+    img.src = el.dataset.zoom;
+    img.alt = el.dataset.titre || '';
+    if (titre) titre.textContent = el.dataset.titre || '';
+    if (fichier) fichier.href = el.dataset.zoom;
+    appliquer();
+    majPage();
+  }
+
   function ouvrir(src, texte, declencheur) {
     dernierDeclencheur = declencheur || null;
+    recenser(declencheur);
     img.src = src;
     img.alt = texte || '';
     if (titre) titre.textContent = texte || '';
@@ -93,6 +140,13 @@
   }
 
   function fermer() {
+    /* On ressort là où l'on en était : si l'on a tourné trois pages en
+       plein écran, la liseuse les a tournées aussi. L'ancre suffit —
+       livre.js l'écoute et ouvre la bonne page. */
+    if (rang >= 0 && dernierDeclencheur) {
+      var page = dernierDeclencheur.closest && dernierDeclencheur.closest('[id^="page-"]');
+      if (page && location.hash !== '#' + page.id) location.hash = '#' + page.id;
+    }
     boite.hidden = true;
     document.body.classList.remove('lb-ouvert');
     img.src = '';
@@ -118,7 +172,33 @@
     if (e.key === '+' || e.key === '=') reglerZoom(zoom * 1.25);
     if (e.key === '-') reglerZoom(zoom / 1.25);
     if (e.key === '0') reglerZoom(1);
+    if (e.key === 'ArrowRight') { e.preventDefault(); allerA(rang + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); allerA(rang - 1); }
   });
+
+  /* ---------- Tourner la page ---------- */
+  var bPrec = boite.querySelector('[data-lightbox-prec]');
+  var bSuiv = boite.querySelector('[data-lightbox-suiv]');
+  if (bPrec) bPrec.addEventListener('click', function (e) { e.stopPropagation(); allerA(rang - 1); });
+  if (bSuiv) bSuiv.addEventListener('click', function (e) { e.stopPropagation(); allerA(rang + 1); });
+
+  /* Le glissement du doigt, quand l'image n'est pas agrandie : à zoom
+     plat il n'y a rien à déplacer, le geste sert donc à tourner. */
+  var glisseDepart = null;
+  scene.addEventListener('touchstart', function (e) {
+    if (boite.hidden || deplacable() || e.touches.length !== 1) { glisseDepart = null; return; }
+    glisseDepart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }, { passive: true });
+
+  scene.addEventListener('touchend', function (e) {
+    if (!glisseDepart) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - glisseDepart.x, dy = t.clientY - glisseDepart.y;
+    glisseDepart = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      allerA(rang + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
 
   /* ---------- Boutons ---------- */
   var plus = boite.querySelector('[data-lightbox-plus]');
