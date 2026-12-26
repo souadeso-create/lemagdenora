@@ -535,7 +535,17 @@
  */
 
 @media (max-width: 900px), (hover: none) {
-  .liseuse .livre-cote { display: none; }
+  /* Elles reviennent : « on doit pouvoir tourner en appuyant sur la
+     droite d'une page », le 26 décembre 2026. C'est le geste d'un
+     livre, et le retirer en a retiré un qu'elle faisait.
+
+     Mais elles rétrécissent : vingt-deux pour cent de chaque côté, ça
+     faisait quarante-quatre pour cent de la planche qui ne menaient
+     pas à l'agrandissement. À douze, le milieu reste largement le
+     plus grand, et les bords restent assez larges pour le pouce —
+     quarante-cinq pixels sur un téléphone, au-dessus des quarante-huit
+     recommandés une fois le bord de l'écran compté. */
+  .liseuse .livre-cote { display: grid; width: 12%; min-width: 44px; }
 }
 
 /* ── L'encadré au marron de l'accueil ──────────────────────────────
