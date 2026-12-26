@@ -537,3 +537,19 @@
 @media (max-width: 900px), (hover: none) {
   .liseuse .livre-cote { display: none; }
 }
+
+/* ── L'encadré au marron de l'accueil ──────────────────────────────
+ *
+ * « Mets la couleur marron de l'accueil pour l'encadré de la liseuse
+ * au lieu de ce noir », le 26 décembre 2026.
+ *
+ * La barre du livre prenait l'encre du fond — le même brun que la
+ * page, mais à côté de la planche éclairée il ne se lit plus que
+ * comme du noir. Elle prend le marron que l'accueil pose derrière les
+ * couvertures, et le cadre le suit : un seul brun, du haut en bas du
+ * bloc.
+ */
+
+.liseuse .livre { background: #3A312A; }
+.liseuse .livre-barre { background: #3A312A; }
+.liseuse .livre-scene { background: #3A312A; }
