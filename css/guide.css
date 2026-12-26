@@ -356,3 +356,19 @@
   text-transform: uppercase;
   color: var(--gris);
 }
+
+/* ── Le lien vers l'article d'origine ──────────────────────────────
+   « Renvoie chaque mini-guide à un lien vers son article. » Il se pose
+   sous le téléchargement, en fin de page : c'est là qu'on va quand on
+   a fini de lire et qu'on en veut plus. */
+
+.g-origine {
+  margin: 22px 0 0;
+  font-size: .9rem;
+}
+.g-origine a {
+  color: var(--casse);
+  text-decoration-color: var(--rose);
+  text-underline-offset: 3px;
+}
+.g-origine a:hover { color: var(--rose); }
