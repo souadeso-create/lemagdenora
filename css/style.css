@@ -12,8 +12,14 @@
  */
 
 :root {
-  --encre: #14110E;
-  --encre-2: #1D1915;
+  /* « Améliore le fond noir, c'est trop sombre », le 26 décembre 2026.
+     L'encre des Chroniques (#14110E) est presque du noir : elle tient
+     sur une page d'images, elle écrase une page de texte. On remonte
+     d'un cran vers le brun chaud, en gardant la même famille — le
+     crème et le rose pâle s'y posent toujours aussi bien, et la page
+     cesse d'être un trou. */
+  --encre: #251F1A;
+  --encre-2: #302820;
   --creme: #F7F5F2;
   --rose: #E4577F;
   --rose-vif: #FF1F8E;
@@ -276,7 +282,7 @@ a { color: inherit; }
   width: 100%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
-  background: #241F1A;
+  background: #3A312A;
   border: 6px solid var(--creme);
   border-radius: 3px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, .5);
