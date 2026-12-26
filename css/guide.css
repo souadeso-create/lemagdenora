@@ -357,18 +357,37 @@
   color: var(--gris);
 }
 
-/* ── Le lien vers l'article d'origine ──────────────────────────────
-   « Renvoie chaque mini-guide à un lien vers son article. » Il se pose
-   sous le téléchargement, en fin de page : c'est là qu'on va quand on
-   a fini de lire et qu'on en veut plus. */
+/* ── Le renvoi vers l'article d'origine ────────────────────────────
+ *
+ * « Mettre plus lisible, et dire que c'est dans l'article que c'est
+ * plus complet », le 26 décembre 2026. La ligne discrète du premier
+ * essai passait pour une mention légale. C'est un bloc, maintenant,
+ * et il dit pourquoi y aller.
+ */
 
 .g-origine {
-  margin: 22px 0 0;
-  font-size: .9rem;
+  display: block;
+  margin: 30px auto 0;
+  max-width: 44ch;
+  padding: 20px 22px;
+  background: #3A312A;
+  border-radius: 14px;
+  border-left: 3px solid var(--rose);
+  text-align: left;
 }
-.g-origine a {
-  color: var(--casse);
-  text-decoration-color: var(--rose);
-  text-underline-offset: 3px;
+.g-origine p { margin: 0; }
+.g-origine p + p { margin-top: 14px; }
+.g-origine p:first-child {
+  font-size: .95rem; line-height: 1.55; color: var(--casse);
 }
-.g-origine a:hover { color: var(--rose); }
+
+.g-origine-lien {
+  display: inline-block;
+  font-weight: 700; font-size: 1rem;
+  color: var(--rose-vif);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.g-origine-lien::after { content: ' →'; text-decoration: none; }
+.g-origine-lien:hover { color: var(--creme); }
