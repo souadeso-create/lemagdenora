@@ -424,3 +424,30 @@
   .liseuse .aide-large { display: none; }
   .liseuse .aide-etroit { display: inline; }
 }
+
+/* ── Les fils noirs entre les carreaux ─────────────────────────────
+   « Dans la liseuse il y a des fils noirs qui gâchent la vision », le
+   26 décembre 2026.
+
+   La page est un quadrillage de cinquante carreaux en `1fr`. Leurs
+   bords tombent rarement sur un pixel entier, et il reste entre eux un
+   cheveu de fond. Sur le Mag, ce fond est clair et le cheveu ne se
+   voit pas ; ici il est sombre, et chaque trait saute aux yeux.
+
+   On pose donc la planche entière sous les carreaux : les interstices
+   montrent l'image au lieu du vide. Elle s'efface dès que la page
+   tourne, sinon elle resterait affichée derrière la feuille partie. */
+.liseuse .page-carreaux {
+  background-image: var(--feuille);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.liseuse .livre-page.est-tournee .page-carreaux,
+.liseuse .livre-page.est-en-attente .page-carreaux { background-image: none; }
+
+/* L'ombrage qui donne le bombé partait d'un noir franc : sur le brun
+   clair, il dessinait dix bandes verticales au lieu d'un volume. */
+.liseuse .carreau::after {
+  background: rgba(20, 17, 14, calc(0.035 - var(--c) * 0.003));
+}
