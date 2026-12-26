@@ -330,6 +330,33 @@
 
 </main>
 
+<!-- La visionneuse plein écran.
+
+     « Touche la page pour l'agrandir, mais la page ne s'agrandit
+     pas », le 26 décembre 2026. Les planches portaient bien leur
+     attribut data-zoom, et lightbox.js était chargé — mais le script
+     commence par chercher cette boîte, et s'arrêtait net à la
+     première ligne faute de la trouver. Elle manquait, voilà tout. -->
+<div class="lightbox" data-lightbox hidden>
+  <div class="lightbox-bar">
+    <span class="lightbox-titre" data-lightbox-titre></span>
+    <div class="lightbox-actions">
+      <button type="button" class="lb-btn" data-lightbox-moins aria-label="Réduire">−</button>
+      <span class="lb-zoom" data-lightbox-niveau>100 %</span>
+      <button type="button" class="lb-btn" data-lightbox-plus aria-label="Agrandir">+</button>
+      <a class="lb-btn" data-lightbox-fichier href="#" rel="noopener" aria-label="Ouvrir la planche">↗</a>
+      <button type="button" class="lb-btn lb-fermer" data-lightbox-fermer aria-label="Fermer">✕</button>
+    </div>
+  </div>
+  <div class="lightbox-scene" data-lightbox-scene>
+    <img data-lightbox-img src="" alt="">
+  </div>
+  <p class="lightbox-aide">
+    <span class="aide-large">Molette ou boutons pour zoomer · glisser pour déplacer · Échap pour fermer</span>
+    <span class="aide-etroit">Boutons + et − pour zoomer · glisse pour te déplacer</span>
+  </p>
+</div>
+
 
 <footer>
   <p>le Mag de Nora</p>

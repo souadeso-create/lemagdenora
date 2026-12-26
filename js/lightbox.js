@@ -82,10 +82,10 @@
     zoom = 1; x = 0; y = 0;
     appliquer();
     boite.hidden = false;
-    if (ecranEtroit()) {
-      if (img.complete && img.naturalWidth) ouvrirLisible();
-      else img.addEventListener('load', ouvrirLisible, { once: true });
-    }
+    /* Au Mag, la planche s'ouvrait agrandie sur un petit écran, pour que
+       son texte soit lisible tout de suite. Ici on la montre entière :
+       « il faudrait pouvoir regarder le mini-guide en plein écran »,
+       le 26 décembre 2026. Le bouton + est là pour approcher. */
     document.body.classList.add('lb-ouvert');
     /* Pas « fermer » : c est le nom de la fonction qui ferme la boite. */
     var boutonFermer = boite.querySelector('[data-lightbox-fermer]');

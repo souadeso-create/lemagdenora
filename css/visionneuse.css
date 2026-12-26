@@ -7,7 +7,9 @@
 
 .lightbox {
   position: fixed; inset: 0; z-index: 900;
-  background: rgba(12, 10, 8, .96);
+  /* Opaque, pas presque : à .96, le fil d'Ariane de la page se lisait
+     encore par-dessous, sous la barre. */
+  background: #0B0907;
   display: flex; flex-direction: column;
 }
 .lightbox[hidden] { display: none; }

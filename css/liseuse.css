@@ -451,3 +451,37 @@
 .liseuse .carreau::after {
   background: rgba(20, 17, 14, calc(0.035 - var(--c) * 0.003));
 }
+
+/* ── Le tournage, sur un téléphone ─────────────────────────────────
+ *
+ * « En tournant les pages, ça se voit que c'est pas fluide », le 26
+ * décembre 2026.
+ *
+ * Le bombé de la feuille est fait de cinquante carreaux qui pivotent
+ * l'un après l'autre. Chacun porte la planche entière en fond, agrandie
+ * dix fois en largeur et cinq en hauteur pour n'en montrer que son
+ * morceau, et chacun demande sa propre couche au processeur graphique
+ * — cinquante couches, cinquante fois la même image à rastériser, pour
+ * une planche de mille pixels. Un ordinateur encaisse ; un téléphone
+ * saccade.
+ *
+ * Sur petit écran et sur tout écran tactile, la page tourne donc d'un
+ * seul bloc : une couche au lieu de cinquante. Le bombé se perdrait de
+ * toute façon sur neuf centimètres de large.
+ */
+
+@media (max-width: 900px), (hover: none) {
+  .liseuse .page-image > img { opacity: 1; }
+  .liseuse .page-carreaux { display: none; }
+
+  /* Sans les carreaux, c'est la page elle-même qui porte l'ombrage du
+     pli : un dégradé fixe, qui ne coûte rien. */
+  .liseuse .page-recto::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to right,
+      rgba(20, 17, 14, .09) 0, rgba(20, 17, 14, .02) 7%, transparent 16%);
+  }
+
+  /* La rotation d'un bloc se lit mieux un peu plus vive. */
+  .liseuse .livre-page { transition: transform .5s cubic-bezier(.36, .06, .2, 1); }
+}
