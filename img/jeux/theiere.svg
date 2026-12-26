@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Théière">
+  <g fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 100 22 74l6-10 30 18Z" fill="#ff1f8e"/>
+    <path d="M150 104c18 0 26 10 26 24s-10 24-26 24" fill="none" stroke-width="9"/>
+    <path d="M58 92h84a8 8 0 0 1 8 8v24a48 48 0 0 1-48 48h-4a48 48 0 0 1-48-48v-24a8 8 0 0 1 8-8Z" fill="#ff1f8e"/>
+    <path d="M76 92c0-13 11-22 24-22s24 9 24 22" fill="#ffd6ec"/>
+    <circle cx="100" cy="60" r="10" fill="#f5e642"/>
+    <path d="M80 130h40" stroke="#ffd6ec" stroke-width="7"/>
+  </g>
+</svg>

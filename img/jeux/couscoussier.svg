@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Couscoussier">
+  <g fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 40q8-12 16 0M76 34q6-10 12 0M112 34q6-10 12 0" stroke="#1b6ca8"/>
+    <path d="M64 60h72l-6 16H70Z" fill="#ff1f8e"/>
+    <path d="M70 76h60v34H70Z" fill="#f5a623"/>
+    <path d="M56 110h88l-8 44a14 14 0 0 1-14 12H78a14 14 0 0 1-14-12Z" fill="#f5a623"/>
+    <path d="M48 110h104" stroke-width="11"/>
+    <path d="M48 110h104"/>
+    <path d="M64 132h72" stroke="#faf6f0" stroke-width="6"/>
+  </g>
+</svg>

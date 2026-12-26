@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Verre à thé">
+  <g fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 66h64l-8 92a12 12 0 0 1-12 11H88a12 12 0 0 1-12-11Z" fill="#3fc9b0"/>
+    <path d="M72 112h56" stroke="#f5e642" stroke-width="12"/>
+    <path d="M72 112h56"/>
+    <path d="M86 44c8-6 4-14 0-18M114 44c8-6 4-14 0-18" stroke="#1b6ca8"/>
+  </g>
+</svg>

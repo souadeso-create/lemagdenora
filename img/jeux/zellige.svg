@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Zellige">
+  <g fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="24" y="24" width="152" height="152" rx="10" fill="#ffd6ec"/>
+    <path d="M100.0 34.0 L117.6 57.5 L146.7 53.3 L142.5 82.4 L166.0 100.0 L142.5 117.6 L146.7 146.7 L117.6 142.5 L100.0 166.0 L82.4 142.5 L53.3 146.7 L57.5 117.6 L34.0 100.0 L57.5 82.4 L53.3 53.3 L82.4 57.5 Z" fill="#8b5cf6"/>
+    <path d="M100.0 66.0 L108.4 79.7 L124.0 76.0 L120.3 91.6 L134.0 100.0 L120.3 108.4 L124.0 124.0 L108.4 120.3 L100.0 134.0 L91.6 120.3 L76.0 124.0 L79.7 108.4 L66.0 100.0 L79.7 91.6 L76.0 76.0 L91.6 79.7 Z" fill="#f5e642"/>
+    <circle cx="100" cy="100" r="9" fill="#ff6b4a"/>
+    <path d="M40 40h14M160 40h-14M40 160h14M160 160h-14" stroke="#ff6b4a" stroke-width="6"/>
+  </g>
+</svg>

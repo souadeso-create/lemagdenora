@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Tapis">
+  <g fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="50" width="132" height="100" rx="6" fill="#1b6ca8"/>
+    <rect x="52" y="68" width="96" height="64" rx="4" fill="#faf6f0"/>
+    <path d="M100 76 122 100 100 124 78 100Z" fill="#ff1f8e"/>
+    <path d="M34 42v8M62 42v8M90 42v8M118 42v8M146 42v8M166 42v8" stroke-width="6"/>
+    <path d="M34 150v8M62 150v8M90 150v8M118 150v8M146 150v8M166 150v8" stroke-width="6"/>
+  </g>
+</svg>

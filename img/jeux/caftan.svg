@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Caftan">
+  <g fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 34h44l30 22-14 30-16-10v92H74V76l-16 10-14-30Z" fill="#ff1f8e"/>
+    <path d="M78 34l22 22 22-22" fill="#ffd6ec"/>
+    <path d="M100 56v112" stroke="#f5e642" stroke-width="9"/>
+    <path d="M100 56v112" stroke-width="4"/>
+    <path d="M74 108h52" stroke="#f5e642" stroke-width="11"/>
+    <path d="M74 108h52" stroke-width="4"/>
+    <path d="M74 168h52" stroke-width="7"/>
+  </g>
+</svg>

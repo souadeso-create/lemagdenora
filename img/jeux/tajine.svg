@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Tajine">
+  <g fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 122c0-34 21-62 48-62s48 28 48 62Z" fill="#ff6b4a"/>
+    <circle cx="100" cy="52" r="11" fill="#f5e642"/>
+    <path d="M100 60v-8"/>
+    <path d="M34 122h132a10 10 0 0 1 10 10 22 22 0 0 1-22 22H46a22 22 0 0 1-22-22 10 10 0 0 1 10-10Z" fill="#f5e642"/>
+    <path d="M74 92c8-8 18-12 26-12" stroke="#ffd6ec" stroke-width="6"/>
+  </g>
+</svg>
