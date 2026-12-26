@@ -482,6 +482,47 @@
       rgba(20, 17, 14, .09) 0, rgba(20, 17, 14, .02) 7%, transparent 16%);
   }
 
-  /* La rotation d'un bloc se lit mieux un peu plus vive. */
-  .liseuse .livre-page { transition: transform .5s cubic-bezier(.36, .06, .2, 1); }
+  /* ── Ce qui tourne, maintenant que les carreaux sont éteints ──
+   *
+   * « C'est pire », le 26 décembre 2026. Et c'était vrai : plus haut
+   * dans cette feuille, une règle du Mag pose
+   *
+   *     .liseuse .livre-page { transform: none !important; }
+   *
+   * parce que là-bas ce sont les carreaux qui pivotent, jamais la
+   * page. En éteignant les carreaux sans toucher à cette ligne, je
+   * n'ai laissé aucune animation du tout : la page disparaissait d'un
+   * coup, sèchement. Pire qu'avant, forcément.
+   *
+   * La page ne pivote pas pour autant. Une rotation en trois
+   * dimensions d'une planche de mille pixels, c'est ce qui coûte le
+   * plus cher à un téléphone. Elle glisse : une translation et une
+   * opacité, les deux seules choses qu'un navigateur sait animer sans
+   * rien redessiner. C'est aussi le geste qu'on fait du pouce.
+   */
+  .liseuse .livre-page {
+    transform: translate3d(0, 0, 0) !important;
+    opacity: 1;
+    transition: transform .34s cubic-bezier(.22, .61, .36, 1),
+                opacity .26s ease !important;
+  }
+  .liseuse .livre-page.est-tournee {
+    transform: translate3d(-18%, 0, 0) !important;
+    opacity: 0;
+  }
+  .liseuse .livre-page.est-en-attente {
+    transform: translate3d(18%, 0, 0) !important;
+    opacity: 0;
+  }
+}
+
+/* ── La barre, quand il y a quatre boutons ─────────────────────────
+   « Double page », « Tout voir » et « Plein écran » ne tiennent plus
+   sur une ligne de téléphone à côté des trois flèches : le dernier
+   sortait de l'écran. Ils passent à la ligne. */
+
+@media (max-width: 600px) {
+  .liseuse .livre-barre { flex-wrap: wrap; row-gap: 9px; }
+  .liseuse .livre-nav { flex-wrap: wrap; row-gap: 9px; margin-left: auto; }
+  .liseuse .livre-nav .btn-sm { padding: 7px 13px; font-size: .8rem; }
 }
