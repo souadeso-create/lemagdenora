@@ -1,0 +1,90 @@
+/* ── Le quiz d'un mini-guide ───────────────────────────────────────
+ *
+ * « Un quiz par mini-guide, pertinent et fun », le 26 décembre 2026.
+ *
+ * Il se pose sous le guide, sur le même papier clair que les jeux :
+ * le fond brun de la page mange les couleurs d'une réponse juste ou
+ * fausse, et on ne voit plus ce qu'on a répondu.
+ */
+
+.quiz {
+  background: var(--creme);
+  color: #1A1A1A;
+  border-radius: 18px;
+  padding: 24px 18px 28px;
+  margin: 0 0 44px;
+}
+
+@media (min-width: 760px) { .quiz { padding: 32px 30px 36px; } }
+
+.qz-tete { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.qz-tete h2 {
+  font: 700 1.35rem/1.2 'Playfair Display', Georgia, serif;
+  margin: 0; color: #1A1A1A; flex: 1 1 auto; min-width: 0;
+}
+.qz-compte {
+  font-size: .76rem; font-weight: 600; letter-spacing: .1em;
+  color: #8A8078; font-variant-numeric: tabular-nums; flex: none;
+}
+
+/* La barre d'avancement : on sait combien il reste sans compter. */
+.qz-piste { height: 3px; background: rgba(26, 26, 26, .1); border-radius: 3px; margin: 14px 0 22px; }
+.qz-avance { height: 3px; background: var(--rose); border-radius: 3px; width: 0; transition: width .3s ease; }
+
+.qz-question {
+  font: 600 1.08rem/1.45 'Lora', Georgia, serif;
+  margin: 0 0 18px; color: #1A1A1A;
+}
+
+.qz-choix { display: flex; flex-direction: column; gap: 9px; }
+
+.qz-reponse {
+  display: block; width: 100%; text-align: left;
+  font: 400 .97rem/1.4 'Lora', Georgia, serif;
+  padding: 13px 16px; cursor: pointer;
+  background: #fff; color: #1A1A1A;
+  border: 1.5px solid rgba(26, 26, 26, .14);
+  border-radius: 11px;
+  transition: border-color .15s ease, background .15s ease;
+}
+.qz-reponse:hover:not(.est-fige) { border-color: var(--rose); background: #FFF7FA; }
+.qz-reponse.est-fige { cursor: default; }
+
+/* Juste et faux se lisent à la couleur ET au signe : une lectrice qui
+   distingue mal le vert du rouge doit voir la différence aussi. */
+.qz-reponse.est-juste {
+  border-color: #2E8B57; background: #EFF8F2; font-weight: 600;
+}
+.qz-reponse.est-juste::after { content: ' ✓'; color: #2E8B57; font-weight: 700; }
+.qz-reponse.est-faux {
+  border-color: #C0392B; background: #FDF0EE;
+}
+.qz-reponse.est-faux::after { content: ' ✕'; color: #C0392B; font-weight: 700; }
+
+.qz-mot {
+  font: 400 .93rem/1.55 'Lora', Georgia, serif;
+  color: #4A423B; margin: 18px 0 0;
+  padding-left: 14px; border-left: 2px solid var(--rose);
+}
+
+.qz-suite { margin-top: 20px; }
+
+.qz-score {
+  font: 700 2.6rem/1 'Playfair Display', Georgia, serif;
+  margin: 6px 0 0; color: #1A1A1A;
+}
+.qz-score span { font-size: 1.1rem; font-weight: 400; color: #8A8078; }
+
+/* Les boutons, les mêmes que ceux des jeux. */
+.quiz .btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid transparent; border-radius: 999px;
+  padding: 10px 22px; font: 600 .92rem/1 'Lora', Georgia, serif;
+  cursor: pointer; background: none;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.quiz .btn-sm { padding: 9px 18px; font-size: .88rem; }
+.quiz .btn-primary { background: var(--rose-vif); color: #fff; border-color: var(--rose-vif); }
+.quiz .btn-primary:hover { background: #E0117A; border-color: #E0117A; }
+.quiz .btn-outline { color: #1A1A1A; border-color: rgba(26, 26, 26, .28); }
+.quiz .btn-outline:hover { background: #1A1A1A; color: var(--creme); border-color: #1A1A1A; }
