@@ -1,0 +1,167 @@
+/* ── La visionneuse ────────────────────────────────────────
+ * Celle du Mag : une planche touchée s'ouvre en grand, par-dessus la
+ * page. Le script est `js/lightbox.js`, repris sans retouche.
+ */
+
+:root { --flame: #E4577F; --ink: #14110E; --line: rgba(247,245,242,.16); }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 900;
+  background: rgba(12, 10, 8, .96);
+  display: flex; flex-direction: column;
+}
+.lightbox[hidden] { display: none; }
+
+.lightbox-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 18px; padding: 14px 20px; flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.lightbox-titre {
+  color: #fff; font-size: .78rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.lightbox-actions { display: flex; align-items: center; gap: 8px; }
+
+.lb-btn {
+  display: grid; place-items: center;
+  min-width: 38px; height: 38px; padding: 0 10px;
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18);
+  color: #fff; border-radius: var(--r-sm); cursor: pointer;
+  font-size: 1rem; font-family: inherit; text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.lb-btn:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .35); color: #fff; }
+.lb-fermer:hover { background: var(--flame); border-color: var(--flame); }
+.lb-zoom {
+  color: rgba(255, 255, 255, .7); font-size: .72rem; font-variant-numeric: tabular-nums;
+  min-width: 52px; text-align: center;
+}
+
+.lightbox-scene {
+  flex: 1; overflow: hidden; display: grid; place-items: center;
+  padding: 20px; cursor: default; touch-action: none;
+}
+.lightbox-scene.is-grabbable { cursor: grab; }
+.lightbox-scene.is-grabbing { cursor: grabbing; }
+.lightbox-scene img {
+  max-width: 100%; max-height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .5);
+  user-select: none; -webkit-user-drag: none;
+}
+
+.lightbox-aide {
+  margin: 0; padding: 10px 20px 16px; text-align: center;
+  color: rgba(255, 255, 255, .4); font-size: .7rem; letter-spacing: .06em;
+}
+
+@media (max-width: 880px) {
+  .guide-detail { grid-template-columns: 1fr; gap: 32px; }
+  .lightbox-bar { padding: 10px 14px; }
+  .lightbox-titre { display: none; }
+  .lightbox-actions { width: 100%; justify-content: space-between; }
+  .lightbox-scene { padding: 8px; }
+  .lightbox-aide { font-size: .64rem; }
+  .guide-loupe { opacity: 1; transform: none; }
+}
+
+/* Figures dans le corps des articles */
+.prose .art-figure { margin: 2.4em 0; }
+.prose .art-figure img { width: 100%; margin: 0; border-radius: var(--r-xs); }
+.prose .art-figure figcaption {
+  font-family: var(--sans); font-size: .78rem; line-height: 1.5;
+  color: var(--ink-3); margin-top: 12px; text-transform: none; letter-spacing: 0;
+  padding-left: 14px; border-left: 2px solid var(--flame);
+}
+.prose .fig-credit { display: block; color: var(--ink-4); font-size: .72rem; margin-top: 3px; }
+/* La largeur et la place choisies dans l'editeur */
+.prose .art-figure { max-width: 100%; }
+.prose .art-figure.pos-centre { margin-left: auto; margin-right: auto; }
+.prose .art-figure.pos-gauche { float: left;  margin: .4em 2.2em 1.6em 0; }
+.prose .art-figure.pos-droite { float: right; margin: .4em 0 1.6em 2.2em; }
+.prose::after { content: ''; display: block; clear: both; }
+
+/* Sans reglage, ou a la demande, l'image deborde de la colonne de texte */
+@media (min-width: 900px) {
+  .article-body .art-figure:not([class*="pos-"]) {
+    width: calc(100% + 160px); max-width: none; margin-left: -80px;
+  }
+}
+@media (max-width: 600px) {
+  .prose .art-figure { margin: 1.8em 0; }
+  .prose .art-figure[class*="pos-"] {
+    width: 100% !important; float: none; margin-left: 0; margin-right: 0;
+  }
+}
+
+/* =========================================================
+   Carte fermée d'un mini-guide : elle annonce, sans montrer
+   ========================================================= */
+
+.mg-carte { display: flex; flex-direction: column; }
+
+.mg-plat {
+  position: relative; display: flex; flex-direction: column;
+  aspect-ratio: 3 / 4; padding: 28px 26px;
+  background-color: var(--ink);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-radius: var(--r-xs); text-decoration: none; overflow: hidden;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.mg-plat:hover { transform: translateY(-5px); box-shadow: 0 20px 44px rgba(20, 17, 14, .28); }
+
+.mg-collection {
+  font-size: .6rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--flame); margin-bottom: 1.6em;
+}
+.mg-titre {
+  font-size: 1.9rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.05;
+  color: #fff; text-transform: uppercase;
+}
+.mg-soustitre {
+  font-family: var(--serif); font-style: italic; font-size: 1rem;
+  color: rgba(255, 255, 255, .62); margin-top: .5em;
+}
+.mg-pied {
+  margin-top: auto; display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; position: relative; z-index: 1;
+}
+.mg-volets {
+  font-size: .62rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .5);
+}
+.mg-ouvrir {
+  font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: #fff; padding-bottom: 3px; border-bottom: 2px solid var(--flame);
+}
+.mg-plat:hover .mg-ouvrir { color: var(--flame); }
+.mg-ouvrir::after { content: ' →'; }
+
+/* Les traits de pli, qui rappellent le dépliant fermé */
+.mg-plis { position: absolute; inset: 0; pointer-events: none; }
+.mg-plis i {
+  position: absolute; top: 0; bottom: 0; width: 1px;
+  background: rgba(255, 255, 255, .07);
+}
+.mg-plis i:nth-child(1) { left: 25%; }
+.mg-plis i:nth-child(2) { left: 50%; }
+.mg-plis i:nth-child(3) { left: 75%; }
+
+.mg-legende { padding-top: 18px; }
+.mg-legende h3 { font-size: 1.16rem; margin-bottom: .3em; }
+.mg-legende h3 a { color: inherit; text-decoration: none; }
+.mg-legende h3 a:hover { color: var(--flame); }
+.mg-legende p { font-size: .9rem; color: var(--ink-3); margin: 0; line-height: 1.6; }
+
+@media (max-width: 600px) {
+  .deplie-barre { padding: 11px 14px; }
+  .deplie-nom { display: none; }
+  .deplie-nav { margin-left: auto; }
+  .mg-titre { font-size: 1.6rem; }
+  .mg-plat { padding: 22px 20px; }
+}
+
+/* En-tete d un mini-guide */

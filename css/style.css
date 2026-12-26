@@ -1,0 +1,395 @@
+/* ── le Mag de Nora — lemagdenora.fr ─────────────────────────────────
+ *
+ * Un site statique : la bibliothèque des mini-guides, le mot du jour,
+ * les jeux, les coloriages. Aucune base, aucun serveur — les pages
+ * sont fabriquées sur sa machine par `fabrique.js`, puis poussées.
+ *
+ * Les couleurs et les gestes viennent des Chroniques littéraires du
+ * Mag, qu'elle a validées le 25 décembre 2026 : le fond encre, le
+ * surligneur rose pâle qui ne tient pas la règle, les étiquettes
+ * blanches posées de biais, les images cernées de crème. Ce n'est pas
+ * le même site, donc ce n'est pas la même page — c'est la même main.
+ */
+
+:root {
+  --encre: #14110E;
+  --encre-2: #1D1915;
+  --creme: #F7F5F2;
+  --rose: #E4577F;
+  --rose-vif: #FF1F8E;
+  --rose-pale: #FBE3EC;
+  --casse: #EFE6DC;
+  --gris: #9A9087;
+  --filet: rgba(247, 245, 242, .16);
+}
+
+@font-face { font-family: 'Playfair'; src: url('../polices/PlayfairDisplay.ttf') format('truetype'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Playfair'; src: url('../polices/PlayfairDisplay-Italic.ttf') format('truetype'); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Lora'; src: url('../polices/Lora.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Lora'; src: url('../polices/Lora-Italic.ttf') format('truetype'); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../polices/Poppins-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../polices/Poppins-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Caveat'; src: url('../polices/Caveat.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--encre);
+  color: var(--creme);
+  font-family: 'Lora', Georgia, serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* ── La bande qui défile ──
+   Le galon du Mag, repris tel quel : il dit tout de suite qu'on est
+   chez elle. */
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--rose);
+  color: #fff;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: .62rem;
+  letter-spacing: .18em;
+  padding: 7px 0;
+}
+
+.ticker span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: defile 26s linear infinite;
+}
+
+@keyframes defile { to { transform: translateX(-100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker span { animation: none; padding-left: 20px; }
+}
+
+/* ── L'enseigne ── */
+.enseigne {
+  text-align: center;
+  padding: 30px 20px 10px;
+}
+
+.enseigne h1 {
+  margin: 0;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(2.1rem, 9.2vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+
+/* Le surligneur déborde de huit pixels de chaque côté : sans cette
+   marge, « de Nora » touche le bord de l'écran au doigt. */
+.enseigne h1 em { margin: 0 8px; }
+
+.enseigne h1 em {
+  display: inline-block;
+  font-style: normal;
+  color: var(--encre);
+  background: var(--rose-pale);
+  box-shadow: 8px 0 0 var(--rose-pale), -8px 0 0 var(--rose-pale);
+  transform: rotate(-1.4deg);
+}
+
+.enseigne p {
+  margin: 16px auto 0;
+  max-width: 30ch;
+  font-family: 'Caveat', cursive;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: var(--casse);
+}
+
+/* ── L'étiquette de travers ──
+   L'autocollant de story : blanc, arrondi, posé de biais. */
+.etiq {
+  display: inline-block;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: .68rem;
+  letter-spacing: .05em;
+  color: var(--encre);
+  background: var(--creme);
+  border-radius: 999px;
+  padding: 7px 16px;
+  transform: rotate(-2.5deg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+}
+
+/* ── Le mot du jour ──
+   Une seule case, celle d'aujourd'hui : le format du calendrier de
+   l'Avent, qu'elle aime, tenu toute l'année. */
+.jour {
+  margin: 26px auto 0;
+  max-width: 640px;
+  background: var(--encre-2);
+  border: 1px solid var(--filet);
+  border-radius: 6px;
+  padding: 26px 22px 24px;
+  text-align: center;
+  position: relative;
+}
+
+.jour-date { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); }
+
+.jour-mot {
+  margin: 10px 0 2px;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 9vw, 2.9rem);
+  line-height: 1.1;
+}
+
+.jour-mot span {
+  display: inline-block;
+  color: var(--encre);
+  background: var(--rose-pale);
+  box-shadow: 7px 0 0 var(--rose-pale), -7px 0 0 var(--rose-pale);
+  transform: rotate(-1deg);
+}
+
+.jour-nature {
+  margin: 8px 0 0;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  color: var(--gris);
+  font-size: .88rem;
+}
+
+.jour-sens {
+  margin: 12px auto 0;
+  max-width: 42ch;
+  font-size: 1.08rem;
+  color: var(--casse);
+}
+
+.jour-origine {
+  margin: 10px auto 0;
+  max-width: 44ch;
+  font-size: .9rem;
+  color: var(--gris);
+}
+
+.jour-trait {
+  width: 120px;
+  height: 3px;
+  border: 0;
+  margin: 22px auto 18px;
+  background: var(--rose);
+  border-radius: 3px;
+  opacity: .8;
+}
+
+.jour-cadeau {
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  color: var(--creme);
+}
+
+.jour-pourquoi {
+  margin: 8px auto 0;
+  max-width: 40ch;
+  font-size: .92rem;
+  color: var(--gris);
+}
+
+/* ── Les intertitres de section ── */
+.tete {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 54px 0 4px;
+}
+
+.tete h2 {
+  margin: 0;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.tete .compte {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--rose);
+  white-space: nowrap;
+}
+
+.tete-dit {
+  margin: 0 0 22px;
+  max-width: 54ch;
+  color: var(--gris);
+  font-size: .98rem;
+}
+
+.filet {
+  border: 0;
+  height: 2px;
+  background: var(--rose);
+  opacity: .5;
+  margin: 0 0 26px;
+}
+
+/* ── La bibliothèque ──
+   Les couvertures posées comme sur une table : cernées de crème,
+   penchées d'un petit angle qui alterne. */
+.biblio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 18px;
+  padding-bottom: 10px;
+}
+
+.guide { text-decoration: none; display: block; }
+
+.guide-cadre { display: block; }
+
+.guide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: #241F1A;
+  border: 6px solid var(--creme);
+  border-radius: 3px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .5);
+  transform: rotate(-1.2deg);
+  transition: transform .18s ease;
+}
+
+.biblio .guide:nth-child(even) img { transform: rotate(1deg); }
+
+.guide:hover img { transform: rotate(0) translateY(-4px); }
+
+.guide h3 {
+  margin: 14px 0 3px;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.06rem;
+  line-height: 1.26;
+  color: var(--creme);
+  text-wrap: balance;
+}
+
+.guide p {
+  margin: 0;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: .85rem;
+  line-height: 1.45;
+  color: var(--gris);
+}
+
+/* ── Les jeux ── */
+.jeux {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-bottom: 10px;
+}
+
+.jeu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  background: var(--encre-2);
+  border: 1px solid var(--filet);
+  border-radius: 6px;
+  padding: 16px 14px;
+  transition: border-color .18s ease;
+}
+
+.jeu:hover { border-color: var(--rose); }
+
+.jeu .emoji { font-size: 1.7rem; line-height: 1; }
+
+.jeu strong {
+  display: block;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.jeu small {
+  display: block;
+  margin-top: 2px;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: .62rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+/* ── Le pied de page ── */
+footer {
+  margin-top: 64px;
+  border-top: 1px solid var(--filet);
+  padding: 28px 20px 40px;
+  text-align: center;
+}
+
+footer p {
+  margin: 0 0 6px;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+footer a { color: var(--rose); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ── Sur une tablette ── */
+@media (min-width: 620px) {
+  .biblio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 22px; }
+  .jeux { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .enseigne { padding-top: 44px; }
+}
+
+/* ── Sur un ordinateur ── */
+@media (min-width: 960px) {
+  .biblio { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 38px 26px; }
+  .jeux { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .jour { padding: 34px 40px 30px; }
+  .enseigne { padding-top: 56px; }
+}
+
+/* ── Les liens du pied ──
+   « Mets mon lien insta et facebook », le 26 décembre 2026. Ils sont
+   sur une ligne, séparés par un point rose, et passent à la ligne
+   tout seuls au doigt. */
+.pied-liens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+}
+
+.pied-liens a { position: relative; }
+
+.pied-liens a + a::before {
+  content: '·';
+  position: absolute;
+  left: -9px;
+  color: var(--gris);
+}

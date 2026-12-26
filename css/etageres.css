@@ -1,0 +1,136 @@
+/* ── La bibliothèque : les étagères ──────────────────────────────────
+ *
+ * « Peut-être que la bibliothèque qui montre les vignettes comme ça me
+ * dérange », le 26 décembre 2026. Cinquante-quatre couvertures alignées
+ * du même format, c'est un mur, pas une bibliothèque.
+ *
+ * Puis : « étagère mais taille des vignettes comme notice ». Donc les
+ * deux à la fois — le rangement des étagères, une série par rangée
+ * qu'on pousse du doigt, et la petite image des notices, de la taille
+ * d'un timbre, avec le titre qui passe devant.
+ *
+ * Six séries : la peinture, la littérature, les écrivains, les
+ * civilisations, les énigmes, la mode.
+ */
+
+.serie { margin-bottom: 30px; }
+
+.serie-tete {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 3px;
+}
+
+.serie-tete h3 {
+  margin: 0;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 900;
+  font-size: 1.32rem;
+  line-height: 1.15;
+  color: var(--creme);
+}
+
+.serie-tete .compte {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: .6rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--rose);
+  white-space: nowrap;
+}
+
+.serie-dit {
+  margin: 0 0 12px;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: .9rem;
+  color: var(--gris);
+}
+
+/* ── La rangée qui glisse ──
+   Au doigt, on pousse la série ; l'arrêt se cale sur une notice pour
+   qu'aucune ne reste coupée en deux. La dernière déborde un peu du
+   bord : c'est ce qui dit qu'il y en a d'autres derrière. */
+.rangee {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 78%;
+  grid-template-rows: repeat(3, auto);
+  gap: 0 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0 20px 14px;
+  margin: 0 -20px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rose) transparent;
+}
+
+.rangee::-webkit-scrollbar { height: 5px; }
+.rangee::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 3px; }
+.rangee::-webkit-scrollbar-track { background: transparent; }
+
+/* ── La notice ──
+   Le timbre à gauche, le titre devant, le sous-titre dessous. */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  padding: 13px 2px;
+  border-top: 1px solid var(--filet);
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+/* Sans cette ligne, un titre long pousse la notice hors de sa colonne
+   et vient se poser sur la suivante : dans une grille, le contenu ne
+   se replie qu'à cette condition. */
+.notice > span { min-width: 0; }
+
+/* Chaque colonne de trois recommence sans filet au-dessus. */
+.rangee .notice:nth-child(3n+1) { border-top: 0; }
+
+.notice img {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 64px;
+  object-fit: cover;
+  background: #241F1A;
+  border: 3px solid var(--creme);
+  border-radius: 2px;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .45);
+  transform: rotate(-2deg);
+}
+
+.notice:nth-child(even) img { transform: rotate(1.6deg); }
+
+.notice h4 {
+  margin: 0 0 2px;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.06rem;
+  line-height: 1.22;
+  color: var(--creme);
+  text-wrap: balance;
+}
+
+.notice p {
+  margin: 0;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: .84rem;
+  line-height: 1.4;
+  color: var(--gris);
+}
+
+.notice:hover h4 {
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 620px) { .rangee { grid-auto-columns: 46%; } }
+@media (min-width: 960px) { .rangee { grid-auto-columns: 31%; gap: 0 34px; } }

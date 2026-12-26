@@ -1,0 +1,109 @@
+/* ── La souris ───────────────────────────────────────────────────────
+ *
+ * « Et une souris stylée », le 26 décembre 2026. C'est le même geste
+ * que sur le Mag, demandé le 8 décembre : un point net qui colle au
+ * curseur, un anneau qui le suit avec un temps de retard, et la
+ * couleur qui change selon ce qu'on survole.
+ *
+ * Les couleurs, elles, sont celles d'ici. Le Mag passait au jaune de
+ * ses liens et au bleu de la maison ; sur ce fond encre, ni l'un ni
+ * l'autre n'a de raison d'être. On reste dans les trois teintes de la
+ * page :
+ *
+ *   le ROSE       au repos — la couleur de l'enseigne
+ *   le ROSE PÂLE  sur ce qui se clique — celle du surligneur
+ *   le CRÈME      sur une image — celle des cadres
+ *
+ * Rien n'existe tant que `js/souris.js` n'a pas posé `a-sa-souris` sur
+ * la page : sans lui, la souris reste celle de l'ordinateur. Le script
+ * ne se pose ni sur un écran tactile, ni sur un écran étroit, ni quand
+ * le système demande moins d'animations — au doigt, il n'y a pas de
+ * curseur, et c'est l'écran qui compte ici.
+ */
+
+.souris-anneau,
+.souris-point {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity .18s ease;
+  will-change: transform;
+  --souris: var(--rose-vif);
+}
+
+html.souris-visible .souris-anneau,
+html.souris-visible .souris-point { opacity: 1; }
+
+/* Le vrai curseur ne s'efface qu'une fois le script en place. */
+html.a-sa-souris,
+html.a-sa-souris * { cursor: none !important; }
+
+/* Le point : net, petit, exactement sous la pointe. */
+.souris-point {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--souris);
+  transition: opacity .18s ease, background-color .22s ease,
+              width .22s ease, height .22s ease, margin .22s ease;
+}
+
+/* L'anneau : vide, fin, et c'est lui qui réagit. */
+.souris-anneau {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid var(--souris);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .3);
+  transition: opacity .18s ease, width .22s ease, height .22s ease,
+              margin .22s ease, background-color .22s ease,
+              border-color .22s ease;
+}
+
+/* Sur ce qui se clique : le rose pâle du surligneur, et il s'ouvre. */
+.souris-anneau.est-sur-lien,
+.souris-point.est-sur-lien { --souris: var(--rose-pale); }
+
+.souris-anneau.est-sur-lien {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  background: rgba(251, 227, 236, .16);
+}
+
+.souris-point.est-sur-lien {
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+}
+
+/* Sur une image : le crème des cadres, plus large encore. */
+.souris-anneau.est-sur-image,
+.souris-point.est-sur-image { --souris: var(--creme); }
+
+.souris-anneau.est-sur-image {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: rgba(247, 245, 242, .1);
+}
+
+.souris-point.est-sur-image {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+}
+
+/* Le clic pince l'anneau : un retour, court, qui dit que le geste est
+   passé. */
+.souris-anneau.est-presse {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+}

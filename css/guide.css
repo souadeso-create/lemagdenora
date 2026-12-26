@@ -1,0 +1,298 @@
+/* ── La page d'un mini-guide ─────────────────────────────────────────
+ *
+ * Le guide s'ouvre : son titre, ce qu'il contient, et ses premières
+ * planches, l'une sous l'autre. Les planches sont faites en 1200 x 1800
+ * pour être imprimées — ici on les descend à mille pixels, et elles se
+ * lisent au doigt comme une histoire qu'on déroule.
+ */
+
+.retour {
+  display: inline-block;
+  margin: 22px 0 0;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: .66rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gris);
+  text-decoration: none;
+}
+
+.retour:hover { color: var(--rose); }
+
+/* Les vingt pixels de côté viennent de `.wrap` : cette règle est
+   déclarée après, et sans eux le texte irait toucher le bord. */
+.g-tete { padding: 10px 20px 30px; text-align: center; }
+
+.g-tete .etiq { margin-bottom: 16px; }
+
+.g-tete h1 {
+  margin: 0 0 8px;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 8.4vw, 3.2rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.g-tete h1 span {
+  display: inline-block;
+  color: var(--encre);
+  background: var(--rose-pale);
+  box-shadow: 8px 0 0 var(--rose-pale), -8px 0 0 var(--rose-pale);
+  transform: rotate(-1deg);
+  margin: 0 8px;
+}
+
+.g-sous {
+  margin: 14px auto 0;
+  max-width: 34ch;
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--casse);
+}
+
+.g-dit {
+  margin: 18px auto 0;
+  max-width: 54ch;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--gris);
+  text-align: left;
+}
+
+.g-dit p { margin: 0 0 10px; }
+
+/* ── Les planches ──
+   Cernées de crème comme les images du Mag, et penchées tour à tour
+   d'un degré, pour qu'on les sente posées et non collées. */
+.planches {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 0 20px;
+  display: grid;
+  gap: 32px;
+}
+
+.planche { margin: 0; }
+
+.planche img {
+  display: block;
+  width: 100%;
+  background: #241F1A;
+  border: 7px solid var(--creme);
+  border-radius: 3px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .5);
+  transform: rotate(-.7deg);
+}
+
+.planche:nth-child(even) img { transform: rotate(.6deg); }
+
+.planche figcaption {
+  margin-top: 12px;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: .62rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gris);
+  text-align: center;
+}
+
+/* ── La suite ──
+   Les mini-guides sont faits pour être vendus : on en ouvre les
+   premières pages, et on dit où est le reste. */
+.g-suite {
+  max-width: 560px;
+  margin: 10px auto 0;
+  padding: 26px 24px;
+  background: var(--encre-2);
+  border: 1px solid var(--filet);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.g-suite p { margin: 0; color: var(--casse); }
+.g-suite .petit { margin-top: 8px; font-size: .88rem; color: var(--gris); }
+
+/* Le bouton du PDF : la seule chose à cliquer sous la liseuse. */
+.g-pdf {
+  display: inline-block;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: .04em;
+  color: #fff;
+  background: var(--rose);
+  border-radius: 999px;
+  padding: 13px 26px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(228, 87, 127, .3);
+}
+
+.g-pdf:hover { background: var(--rose-vif); }
+
+/* Avec la liseuse, les planches ne sont plus empilées sous la page :
+   on les lit dans le livre. */
+.planches { display: none; }
+
+/* ── Pour aller plus loin ──
+   Sous le livre, une fois le guide lu : deux marchands sur une ligne,
+   en texte, et la mention d'affiliation en dessous, sobre. */
+.g-loin {
+  max-width: 560px;
+  margin: 40px auto 24px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.g-loin h2 {
+  margin: 0 0 10px;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  line-height: 1.15;
+  color: var(--creme);
+}
+
+.g-loin-dit {
+  margin: 0;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--casse);
+}
+
+.g-loin-dit a {
+  color: var(--rose-pale);
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.g-loin-dit a:hover { color: #fff; }
+
+.g-loin-mention {
+  margin: 12px 0 0;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+/* ── Le fil d'Ariane ──
+   Il remplace la flèche de retour : il dit où l'on est, et Google
+   l'affiche sous le titre dans ses résultats. */
+.fil {
+  margin: 20px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: .64rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.fil a { color: var(--gris); text-decoration: none; }
+.fil a:hover { color: var(--rose); }
+
+/* ── Le sommaire ──
+   Ce qu'il y a dans le guide, en toutes lettres : la lectrice le voit
+   avant d'ouvrir, et c'est le seul vrai texte de la page. */
+.g-sommaire {
+  max-width: 560px;
+  margin: 34px auto 0;
+  padding: 0 20px;
+}
+
+.g-sommaire .filet { margin: 0 0 6px; }
+
+.g-sommaire h2 {
+  margin: 0 0 12px;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: var(--creme);
+}
+
+.g-sommaire ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: planche;
+}
+
+.g-sommaire li {
+  counter-increment: planche;
+  border-top: 1px solid var(--filet);
+}
+
+.g-sommaire li:first-child { border-top: 0; }
+
+.g-sommaire a {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 2px;
+  text-decoration: none;
+  font-family: 'Lora', Georgia, serif;
+  font-size: .98rem;
+  color: var(--casse);
+}
+
+.g-sommaire a::before {
+  content: counter(planche, decimal-leading-zero);
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: .7rem;
+  color: var(--rose);
+  flex: 0 0 auto;
+}
+
+.g-sommaire a:hover { color: var(--creme); }
+
+/* ── Les autres guides de la série ──
+   Le maillage interne : une page qui ne mène nulle part est une page
+   que Google visite une fois et oublie. */
+.g-voisins {
+  max-width: 560px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+}
+
+.g-voisins h2 {
+  margin: 0 0 12px;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: var(--creme);
+}
+
+.g-voisins ul { margin: 0; padding: 0; list-style: none; }
+
+.g-voisins li { border-top: 1px solid var(--filet); }
+.g-voisins li:first-child { border-top: 0; }
+
+.g-voisins a {
+  display: block;
+  padding: 12px 2px;
+  text-decoration: none;
+  font-family: 'Playfair', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.04rem;
+  color: var(--creme);
+}
+
+.g-voisins a em {
+  display: block;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: .84rem;
+  color: var(--gris);
+  margin-top: 2px;
+}
+
+.g-voisins a:hover { color: var(--rose-pale); }

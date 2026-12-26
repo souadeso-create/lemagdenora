@@ -1,0 +1,426 @@
+/* ── La liseuse d'un mini-guide ────────────────────────────────
+ *
+ * « Pour voir les guides tu peux remettre la liseuse de guide non ?
+ * en plus de pouvoir le télécharger », le 26 décembre 2026.
+ *
+ * C'est la liseuse du Mag, reprise telle quelle : le livre qui tourne
+ * ses pages en se bombant, la double page sur un écran large, le mode
+ * « tout voir », le zoom. Seules les couleurs changent — le Mag se
+ * lisait sur son papier, ici on est sur l'encre.
+ *
+ * Le script est `js/livre.js`, repris lui aussi sans retouche.
+ */
+
+.liseuse {
+  --flame: var(--rose);
+  --line: var(--filet);
+  --ink: var(--encre);
+  --ink-2: var(--casse);
+  --ink-3: var(--gris);
+  --ink-4: var(--gris);
+  --bg-2: var(--encre-2);
+  --r-sm: 8px;
+  --r-md: 14px;
+}
+
+.liseuse .guide-head { max-width: 62ch; margin-bottom: 40px; }
+.liseuse .guide-head h1 { margin-bottom: .15em; }
+.liseuse .guide-intro { margin-top: 1.2em; }
+
+/* =========================================================
+   Lecteur de mini-guide : les pages se tournent
+   ========================================================= */
+
+.liseuse .livre {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.liseuse .livre:focus-visible { outline: 2px solid var(--flame); outline-offset: 3px; }
+
+/* ---------- Barre de commande ---------- */
+.liseuse .livre-barre {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  padding: 13px 18px; background: var(--ink); color: #fff;
+}
+.liseuse .livre-position { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.liseuse .livre-num { font-size: 1.05rem; font-weight: 700; color: var(--flame); font-variant-numeric: tabular-nums; }
+.liseuse .livre-sur { font-size: .74rem; color: rgba(255, 255, 255, .45); font-variant-numeric: tabular-nums; }
+.liseuse .livre-nom {
+  font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .82); margin-left: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.liseuse .livre-nav { display: flex; align-items: center; gap: 8px; }
+.liseuse .livre-fleche {
+  width: 38px; height: 38px; display: grid; place-items: center;
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2);
+  color: #fff; border-radius: var(--r-sm); cursor: pointer;
+  font-size: 1.3rem; line-height: 1; font-family: inherit; transition: .15s;
+}
+.liseuse .livre-fleche:hover:not(:disabled) { background: var(--flame); border-color: var(--flame); }
+.liseuse .livre-fleche:disabled { opacity: .3; cursor: default; }
+.liseuse .livre-nav .btn-outline { color: #fff; border-color: rgba(255, 255, 255, .3); }
+.liseuse .livre-nav .btn-outline:hover { background: #fff; color: var(--ink); border-color: #fff; }
+
+/* ---------- La scène : le volume du livre ---------- */
+.liseuse .livre-scene {
+  position: relative;
+  perspective: 2400px;
+  perspective-origin: left center;
+  background: var(--bg-3);
+  transition: height .5s cubic-bezier(.4, 0, .2, 1);
+}
+/* La reliure, à gauche */
+.liseuse .livre-scene::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 14px;
+  background: linear-gradient(90deg, rgba(20, 17, 14, .22), rgba(20, 17, 14, 0));
+  z-index: 200; pointer-events: none;
+}
+
+.liseuse .livre-page {
+  position: absolute; inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform .62s cubic-bezier(.36, .06, .2, 1);
+  will-change: transform;
+}
+.liseuse .livre-page.est-tournee { transform: rotateY(-176deg); }
+
+.liseuse .page-recto {
+  position: relative; width: 100%; height: 100%;
+  background: transparent; overflow: hidden;
+  display: grid; place-items: center;
+}
+.liseuse .page-image {
+  display: block; width: 100%; padding: 0; border: 0;
+  background: none; cursor: zoom-in; position: relative; line-height: 0;
+}
+.liseuse .page-image img { width: 100%; display: block; }
+.liseuse .page-image .guide-loupe { right: 16px; bottom: 16px; }
+
+/* L'ombre de la reliure, qui se creuse quand la page se soulève */
+.liseuse .page-ombre {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(20, 17, 14, .16) 0, rgba(20, 17, 14, 0) 12%);
+  transition: opacity .5s ease;
+}
+.liseuse .livre-page.est-tournee .page-ombre { opacity: .3; }
+
+.liseuse .page-numero {
+  position: absolute; right: 14px; top: 12px;
+  font-size: .62rem; font-weight: 700; letter-spacing: .12em;
+  color: var(--ink-4); font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, .85); padding: 3px 8px; border-radius: 100px;
+}
+
+/* ---------- Les bords sur lesquels on appuie ---------- */
+.liseuse .livre-cote {
+  position: absolute; top: 0; bottom: 0; width: 16%; min-width: 56px;
+  z-index: 300; border: 0; padding: 0; cursor: pointer;
+  background: transparent; display: grid; place-items: center;
+  transition: background .22s ease;
+}
+.liseuse .livre-cote-gauche { left: 0; }
+.liseuse .livre-cote-droit { right: 0; }
+.liseuse .livre-cote:disabled { cursor: default; }
+
+.liseuse .cote-fleche {
+  display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(20, 17, 14, .82); color: #fff;
+  font-size: 1.5rem; line-height: 1;
+  opacity: .34; transform: scale(.9);
+  transition: opacity .22s ease, transform .22s ease;
+  box-shadow: 0 4px 16px rgba(20, 17, 14, .3);
+}
+.livre-cote:hover:not(:disabled),
+.liseuse .livre-cote:focus-visible:not(:disabled) {
+  background: linear-gradient(90deg, rgba(20, 17, 14, .12), transparent);
+}
+.livre-cote-droit:hover:not(:disabled),
+.liseuse .livre-cote-droit:focus-visible:not(:disabled) {
+  background: linear-gradient(270deg, rgba(20, 17, 14, .12), transparent);
+}
+.livre-cote:hover:not(:disabled) .cote-fleche,
+.liseuse .livre-cote:focus-visible:not(:disabled) .cote-fleche { opacity: 1; transform: scale(1); }
+.liseuse .livre-cote:disabled .cote-fleche { opacity: 0 !important; }
+
+/* Sur écran tactile, un repère un peu plus discret suffit */
+@media (hover: none) {
+  .cote-fleche { width: 40px; height: 40px; font-size: 1.3rem; }
+}
+
+/* ---------- Mode « tout voir » ---------- */
+.liseuse .livre.est-deplie .livre-scene {
+  perspective: none; height: auto !important; cursor: default;
+  display: flex; flex-direction: column;
+}
+.livre.est-deplie .livre-scene::before,
+.liseuse .livre.est-deplie .livre-scene::after { display: none; }
+.liseuse .livre.est-deplie .livre-page {
+  position: relative; inset: auto; transform: none !important;
+  backface-visibility: visible; transition: none;
+}
+.liseuse .livre.est-deplie .livre-page + .livre-page { border-top: 1px solid var(--line); }
+.liseuse .livre.est-deplie .page-ombre { display: none; }
+.liseuse .livre.est-deplie .livre-cote { display: none; }
+
+.liseuse .guide-aide {
+  margin-top: 18px; text-align: center;
+  font-size: .68rem; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--ink-4);
+}
+
+@media (max-width: 600px) {
+  .livre-barre { padding: 11px 14px; }
+  .livre-nom { display: none; }
+  .livre-nav { margin-left: auto; }
+  .livre-scene::before { width: 8px; }
+  .livre-cote { width: 22%; min-width: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .livre-page { transition: none; }
+  .livre-scene { transition: none; }
+}
+
+/* =========================================================
+   Le papier se soulève par le coin bas droit.
+
+   La page est un quadrillage de carreaux. Tous pivotent autour
+   de la même reliure, à gauche, mais chacun part avec un retard
+   calculé d'après sa distance au coin bas droit : le coin décolle
+   en premier, la vague remonte en diagonale vers la reliure.
+   ========================================================= */
+
+.liseuse .page-image { position: relative; }
+
+/* L'image fixe la taille de la page et porte le texte alternatif.
+   Le rendu visible est assuré par les carreaux. */
+.liseuse .page-image > img { opacity: 0; }
+
+.liseuse .page-carreaux {
+  --colonnes: 10;
+  --lignes: 5;
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes), 1fr);
+  grid-template-rows: repeat(var(--lignes), 1fr);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.liseuse .carreau {
+  background-image: var(--feuille);
+  background-repeat: no-repeat;
+  background-size: calc(var(--colonnes) * 100%) calc(var(--lignes) * 100%);
+  background-position:
+    calc(var(--c) / (var(--colonnes) - 1) * 100%)
+    calc(var(--r) / (var(--lignes) - 1) * 100%);
+
+  /* L'axe de rotation reste la reliure, quelle que soit la position du carreau */
+  transform-origin: calc(var(--c) * -100%) center;
+  backface-visibility: hidden;
+  transform: rotateY(0deg);
+
+  transition: transform .8s cubic-bezier(.33, .02, .3, 1);
+  /* Retour à plat : la reliure se repose la première */
+  transition-delay: calc((var(--c) + var(--r)) * 12ms);
+  will-change: transform;
+}
+
+/* Départ : distance au coin bas droit — ce coin bouge d'abord */
+.liseuse .livre-page.est-tournee .carreau {
+  transform: rotateY(-176deg);
+  transition-delay: calc(
+    ((var(--colonnes) - 1 - var(--c)) + (var(--lignes) - 1 - var(--r))) * 12ms
+  );
+}
+
+/* Ombrage progressif vers la reliure, qui donne le bombé */
+.liseuse .carreau::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(20, 17, 14, calc(0.05 - var(--c) * 0.0045));
+}
+
+.liseuse .livre-page { transform: none !important; transition: none; }
+
+/* Une page déjà tournée s'efface : seuls ses carreaux, partis de
+   l'autre côté, subsistent — et leur face arrière est masquée. */
+.liseuse .livre-page.est-tournee { pointer-events: none; }
+.livre-page.est-tournee .page-numero,
+.livre-page.est-tournee .page-ombre,
+.liseuse .livre-page.est-tournee .guide-loupe { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .carreau { transition: none; transition-delay: 0s !important; }
+}
+
+/* ---------- Bouton du son ---------- */
+.liseuse .livre-son { position: relative; font-size: 1.05rem; }
+.liseuse .livre-son .son-coupe { display: none; }
+.liseuse .livre-son[aria-pressed="true"] .son-actif { display: none; }
+.liseuse .livre-son[aria-pressed="true"] .son-coupe { display: inline; opacity: .45; position: relative; }
+.liseuse .livre-son[aria-pressed="true"] .son-coupe::after {
+  content: ''; position: absolute; left: -3px; right: -3px; top: 50%;
+  height: 1.5px; background: currentColor; transform: rotate(-38deg);
+}
+
+/* =========================================================
+   Mini-guide en suggestion : meme cadre qu'un article, mais
+   la couverture reste fermee. On l'ouvre en cliquant.
+   ========================================================= */
+
+.liseuse .mg-plat-large {
+  display: flex; align-items: flex-end; padding: 22px 24px;
+  background-color: var(--ink);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 20px 20px;
+  text-decoration: none;
+  transition: box-shadow .25s ease;
+}
+.liseuse .card-guide:hover .mg-plat-large { box-shadow: 0 16px 36px rgba(20, 17, 14, .22); }
+
+.liseuse .mgl-corps { position: relative; z-index: 1; display: block; }
+
+.liseuse .mgl-etiquette {
+  display: block; font-size: .58rem; font-weight: 600; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--flame); margin-bottom: .8em;
+}
+.liseuse .mgl-titre {
+  display: block; font-size: 1.45rem; font-weight: 700; letter-spacing: -.03em;
+  line-height: 1.08; color: #fff; text-transform: uppercase;
+}
+.liseuse .mgl-soustitre {
+  display: block; font-family: var(--serif); font-style: italic; font-size: .88rem;
+  color: rgba(255, 255, 255, .6); margin-top: .45em;
+}
+
+.liseuse .card-guide .card-meta { color: var(--ink-4); }
+.liseuse .tag-guide { color: var(--ink-3); }
+
+@media (max-width: 600px) {
+  .mgl-titre { font-size: 1.3rem; }
+  .mg-plat-large { padding: 18px 20px; }
+}
+
+/* =========================================================
+   Lecture en double page.
+
+   Deux pages se font face, la reliure au milieu. Tourner, c'est
+   faire basculer une seule feuille : celle de droite s'en va vers
+   la gauche pendant que sa voisine arrive à sa place. Les deux
+   mouvements sont réglés pour n'en former qu'un.
+   ========================================================= */
+
+.liseuse .livre.est-double .livre-scene { perspective-origin: center center; }
+
+.liseuse .livre.est-double .livre-page { width: 50%; right: auto; }
+.liseuse .livre.est-double .livre-page[data-cote-page="gauche"] { left: 0; }
+.liseuse .livre.est-double .livre-page[data-cote-page="droite"] { left: 50%; }
+
+/* La reliure passe au centre et se creuse des deux côtés */
+.liseuse .livre.est-double .livre-scene::before {
+  left: 50%; width: 34px; transform: translateX(-50%);
+  background: linear-gradient(90deg,
+    rgba(20, 17, 14, 0) 0,
+    rgba(20, 17, 14, .16) 42%,
+    rgba(20, 17, 14, .26) 50%,
+    rgba(20, 17, 14, .16) 58%,
+    rgba(20, 17, 14, 0) 100%);
+}
+
+/* ---------- La page de gauche : tout est en miroir ---------- */
+
+/* Son axe de rotation est son bord droit, c'est-à-dire la reliure */
+.liseuse .livre.est-double .livre-page[data-cote-page="gauche"] .carreau {
+  transform-origin: calc((var(--colonnes) - var(--c)) * 100%) center;
+  /* Elle arrive : mêmes retards que la page qui s’en va en face, pour
+     que le coin décollé à droite soit exactement celui qui se pose à gauche */
+  transition-delay: calc((var(--c) + (var(--lignes) - 1 - var(--r))) * 12ms);
+}
+
+/* En attente, elle est relevée de l'autre côté de la reliure */
+.liseuse .livre.est-double .livre-page[data-cote-page="gauche"].est-en-attente .carreau {
+  transform: rotateY(176deg);
+  /* Elle repart : la reliure se soulève la première, comme en face au retour */
+  transition-delay: calc(((var(--colonnes) - 1 - var(--c)) + var(--r)) * 12ms);
+}
+
+/* Le bombé se creuse vers la reliure, donc vers la droite */
+.liseuse .livre.est-double .livre-page[data-cote-page="gauche"] .carreau::after {
+  background: rgba(20, 17, 14, calc(0.05 - (var(--colonnes) - 1 - var(--c)) * 0.0045));
+}
+
+.liseuse .livre.est-double .livre-page[data-cote-page="gauche"] .page-ombre {
+  background: linear-gradient(270deg, rgba(20, 17, 14, .16) 0, rgba(20, 17, 14, 0) 12%);
+}
+.liseuse .livre.est-double .livre-page[data-cote-page="gauche"] .page-numero { left: 14px; right: auto; }
+.liseuse .livre.est-double .livre-page[data-cote-page="gauche"] .page-image .guide-loupe { left: 16px; right: auto; }
+
+/* Une page qui n'est pas encore arrivée ne se laisse ni voir ni cliquer */
+.liseuse .livre-page.est-en-attente { pointer-events: none; }
+.livre-page.est-en-attente .page-numero,
+.livre-page.est-en-attente .page-ombre,
+.liseuse .livre-page.est-en-attente .guide-loupe { display: none; }
+
+/* ---------- La page blanche de fin ---------- */
+.liseuse .livre-page-vide { background: #fbfaf8; }
+.liseuse .livre-page-vide::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(20, 17, 14, .07) 0, rgba(20, 17, 14, 0) 10%);
+}
+.livre:not(.est-double) [data-vide],
+.liseuse .livre.est-deplie [data-vide] { display: none; }
+
+/* En dépliant, chaque page reprend toute la largeur */
+.liseuse .livre.est-deplie .livre-page { width: 100%; left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .livre.est-double .livre-page[data-cote-page="gauche"] .carreau {
+    transition: none; transition-delay: 0s !important;
+  }
+}
+
+
+/* ── Ce que le Mag tenait ailleurs ─────────────────────────────────
+   Deux détails de la liseuse vivaient dans la feuille générale du Mag,
+   hors du bloc repris ici : le bouton « Tout voir », qui se retrouvait
+   blanc sur blanc, et les deux phrases d'aide, qui s'affichaient l'une
+   derrière l'autre au lieu de se relayer. */
+
+.liseuse .btn {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: .64rem;
+  letter-spacing: .06em;
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.liseuse .livre-nav .btn-outline {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .34);
+}
+
+.liseuse .livre-nav .btn-outline:hover {
+  background: #fff;
+  color: var(--encre);
+  border-color: #fff;
+}
+
+/* Au doigt on touche pour agrandir ; à la souris on tourne la page.
+   Une seule des deux phrases a donc lieu d'être. */
+.liseuse .aide-etroit { display: none; }
+
+@media (max-width: 700px) {
+  .liseuse .aide-large { display: none; }
+  .liseuse .aide-etroit { display: inline; }
+}
