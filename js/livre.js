@@ -405,6 +405,26 @@ function demarrerLeLivre(livre) {
     else img.addEventListener('load', function () { if (--restantes <= 0) ajusterHauteur(); ajusterHauteur(); });
   });
 
+  /* ── Le sommaire ──────────────────────────────────────
+     « Le sommaire de chaque mini-guide ne renvoie à rien », le 26
+     décembre 2026. Les liens portaient bien `#page-3`, et la page 3
+     portait bien ce nom — mais dans un livre, les pages sont
+     superposées : sauter à l'ancre n'ouvrait pas la bonne. Il fallait
+     le dire à la liseuse. */
+  function surLAncre() {
+    var h = location.hash.match(/^#page-(\d+)$/);
+    if (!h) return;
+    var n = parseInt(h[1], 10) - 1;
+    if (n < 0 || n >= pages.length) return;
+    afficher(n, true);
+    ajusterHauteur();
+    /* On remonte au livre : le sommaire est plus bas dans la page, et
+       sans cela on tournerait la page sans la voir. */
+    if (livre.scrollIntoView) livre.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  window.addEventListener('hashchange', surLAncre);
+
   livre.classList.toggle('est-double', double);
   majBoutonPages();
   var m = location.hash.match(/^#page-(\d+)$/);
